@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #fafafa;
+  --primary: #c084fc; /* purple-400 */
+  --primary-foreground: #000000;
+  --secondary: #18181b; /* zinc-900 */
+  --secondary-foreground: #fafafa;
+  --muted: #27272a; /* zinc-800 */
+  --muted-foreground: #a1a1aa; /* zinc-400 */
+  --accent: #9333ea; /* purple-600 */
+  --accent-foreground: #fafafa;
+  --border: #27272a; /* zinc-800 */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: 
+      radial-gradient(circle at 50% 100%, rgba(192, 132, 252, 0.05), transparent 50%),
+      radial-gradient(circle at 0% 0%, rgba(147, 51, 234, 0.03), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+  }
+  
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}
